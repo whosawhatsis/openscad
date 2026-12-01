@@ -1626,6 +1626,10 @@ file(GLOB_RECURSE TEST_SOURCES
 # headless builds, where they cannot link.
 file(GLOB TEST_SOURCES_TOPLEVEL "src/*_test.cc")
 list(APPEND TEST_SOURCES ${TEST_SOURCES_TOPLEVEL})
+if(NULLGL)
+  # It includes the OpenGL headers through VBOBuilder.h, which a NULLGL build does not have.
+  list(FILTER TEST_SOURCES EXCLUDE REGEX "/src/glview/vbo_element_index_test\\.cc$")
+endif()
 file(GLOB_RECURSE GUI_TEST_SOURCES
   "src/gui/*_test.cc"
 )
