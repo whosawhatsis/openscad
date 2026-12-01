@@ -8,7 +8,6 @@
 
 #include <QAction>
 #include <QMenu>
-#include <QScopeGuard>
 #include <algorithm>
 
 #include <QCoreApplication>
@@ -16,7 +15,6 @@
 #include <QElapsedTimer>
 #include <QEventLoop>
 #include <QFile>
-#include <QScopeGuard>
 #include <QString>
 #include <QStringList>
 #include <QTest>
