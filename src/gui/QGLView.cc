@@ -102,6 +102,7 @@ QGLView::~QGLView()
 {
   // Just to make sure we can call GL functions in the supertype destructor
   makeCurrent();
+  releaseGLResources();
 }
 
 void QGLView::init()

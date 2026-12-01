@@ -84,6 +84,8 @@ private:
   size_t stable_key_ = 0;
 };
 
+class OpenCSGVBOCache;
+
 class OpenCSGRenderer : public VBORenderer
 {
 public:
@@ -96,7 +98,12 @@ public:
   void setColorScheme(const ColorScheme& cs) override;
 
   BoundingBox getBoundingBox() const override;
-  static void clearCache();
+  //! Takes buffers from, and adds new ones to, `cache`, which must belong to the GL context this
+  //! renderer draws in. Changing caches drops the buffers this renderer last drew with.
+  void setVBOCache(OpenCSGVBOCache *cache);
+  static std::shared_ptr<OpenCSGVBOCache> makeVBOCache();
+  //! Drops the buffers this renderer last drew with. Call with their GL context current.
+  void releaseBuffers() { vertex_state_containers_.clear(); }
   //! How many products have had vertex buffers built rather than taken from the cache, ever.
   static size_t vboBuildsForTest() { return vbo_builds_; }
   [[nodiscard]] const std::shared_ptr<CSGProducts>& rootProductsForTest() const
@@ -111,6 +118,7 @@ public:
 
 private:
   static inline size_t vbo_builds_ = 0;
+  OpenCSGVBOCache *vbo_cache_ = nullptr;
   void createCSGVBOProducts(const CSGProducts& products, bool highlight_mode, bool background_mode,
                             const ShaderUtils::ShaderInfo *shaderinfo);
 
