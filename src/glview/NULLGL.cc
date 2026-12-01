@@ -71,6 +71,9 @@ void GLView::applyChromaticLights(ShaderUtils::ShaderInfo * /*shader*/) const
 void GLView::drawChromaticGauge()
 {
 }
+void GLView::releaseGLResources()
+{
+}
 void GLView::paintGL()
 {
 }
